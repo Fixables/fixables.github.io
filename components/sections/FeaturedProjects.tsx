@@ -6,6 +6,8 @@ import ProjectCard from '@/components/projects/ProjectCard'
 
 export default function FeaturedProjects() {
   const featured = getFeaturedProjects()
+  const lead = featured.find((p) => p.slug === 'robomaestro') ?? featured[0]
+  const rest = featured.filter((p) => p !== lead)
 
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-zinc-800/60">
@@ -24,12 +26,19 @@ export default function FeaturedProjects() {
         </div>
       </AnimatedReveal>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {featured.map((project, i) => (
-          <AnimatedReveal key={project.slug} delay={i * 0.08}>
-            <ProjectCard project={project} />
+      <div className="space-y-5">
+        {lead && (
+          <AnimatedReveal>
+            <ProjectCard project={lead} variant="large" />
           </AnimatedReveal>
-        ))}
+        )}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {rest.map((project, i) => (
+            <AnimatedReveal key={project.slug} delay={i * 0.08}>
+              <ProjectCard project={project} />
+            </AnimatedReveal>
+          ))}
+        </div>
       </div>
 
       <div className="mt-6 sm:hidden text-center">

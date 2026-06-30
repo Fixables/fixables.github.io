@@ -58,8 +58,6 @@ export const projects: ProjectData[] = [
     sections: {
       overview:
         "The Haptic Knob is an Open Robotics project that asks a simple question: what if you could feel a circuit? It's a 3-phase BLDC motor running Field-Oriented Control on an ESP32-S3, with firmware that maps circuit laws onto torque you feel in your hand - turn it and a capacitor feels like a spring, an inductor fights acceleration, a diode ratchets one way. I'm the firmware co-lead, so I own the FreeRTOS task architecture, the SimpleFOC integration, the five haptic models, and the encoder and ADC drivers. It's still ongoing as we tune how each component feels in-hand.",
-      problem:
-        "Circuits are normally invisible - you see them on an oscilloscope, never in your hand. I wanted a knob that lets you feel circuit element behaviour directly: resistance as velocity damping, capacitance as a position spring, inductance as resistance to acceleration, and a diode as one-way blocking. The hard constraint was that it had to be smooth and silent - any cogging noise or PWM whine would instantly break the illusion, which meant six-step commutation was out and FOC was the only real option.",
       goals: [
         "Implement FOC via SimpleFOC for smooth, silent torque control at low RPM",
         "Encode R, L, C, RLC, and Diode behaviour as distinct haptic torque profiles",
@@ -489,7 +487,7 @@ export const projects: ProjectData[] = [
         " device, an individual would simply be able to set it down next to a" +
         " piano, pick a song, and get on with their work while being serenaded" +
         " by beautiful melodies produced from our team's blood, sweat, tears," +
-        " hard work, and unadulterated genius." +
+        " hard work, and unadulterated genius. - excerpt from s. shivji" +
         "\n\n" +
         "RoboMaestro is a six-person build where we had to make a robot that" +
         " plays a song on a digital keyboard entirely on its own. I was on the" +
@@ -512,9 +510,18 @@ export const projects: ProjectData[] = [
       },
     ],
     reports: [
-      { label: "Hardware Design", url: "/assets/projects/robomaestro/reports/hardware_design_report.pdf" },
-      { label: "Circuits Design", url: "/assets/projects/robomaestro/reports/circuits_design_report.pdf" },
-      { label: "Software Design", url: "/assets/projects/robomaestro/reports/software_design_report.pdf" },
+      {
+        label: "Hardware Design",
+        url: "/assets/projects/robomaestro/reports/hardware_design_report.pdf",
+      },
+      {
+        label: "Circuits Design",
+        url: "/assets/projects/robomaestro/reports/circuits_design_report.pdf",
+      },
+      {
+        label: "Software Design",
+        url: "/assets/projects/robomaestro/reports/software_design_report.pdf",
+      },
     ],
     // Each card overviews its design report; bodies wrap on "\n\n" into paragraphs.
     subsystems: [

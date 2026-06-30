@@ -79,7 +79,7 @@ export const experience: ExperienceEntry[] = [
     id: "open-robotics",
     type: "design-team",
     organization: "Open Robotics, UBC",
-    role: "Firmware Co-Lead",
+    role: "Lead & Lab Manager",
     location: "Vancouver, BC",
     startDate: "Sept 2023",
     endDate: "Present",
