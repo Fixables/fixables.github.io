@@ -1,3 +1,5 @@
+import { categoryLabels } from '@/types/project'
+
 interface TechBadgeProps {
   label: string
   variant?: 'default' | 'category'
@@ -14,9 +16,10 @@ const categoryColors: Record<string, string> = {
 export default function TechBadge({ label, variant = 'default' }: TechBadgeProps) {
   if (variant === 'category') {
     const colorClass = categoryColors[label] ?? 'text-zinc-400 bg-zinc-800 border-zinc-700'
+    const displayLabel = categoryLabels[label as keyof typeof categoryLabels] ?? label
     return (
-      <span className={`inline-block font-mono text-xs px-2 py-0.5 rounded border ${colorClass}`}>
-        {label}
+      <span className={`inline-block shrink-0 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-md border ${colorClass}`}>
+        {displayLabel}
       </span>
     )
   }

@@ -64,7 +64,7 @@ export default function SchematicViewer({ srcs, title, downloadUrl }: Props) {
       {/* Toolbar */}
       <div className="flex items-center gap-2 p-3 border-b border-zinc-800 bg-zinc-900/50 flex-wrap">
         <span className="text-xs text-zinc-500 font-mono flex-1 truncate">
-          {title} — {pageTitle(src)}
+          {title} - {pageTitle(src)}
         </span>
 
         {/* Page navigation */}

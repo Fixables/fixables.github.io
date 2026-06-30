@@ -1,5 +1,14 @@
 export type ProjectCategory = 'firmware' | 'pcb' | 'embedded' | 'software' | 'robotics'
 
+// Display labels for categories (Title Case, matches the filter buttons)
+export const categoryLabels: Record<ProjectCategory, string> = {
+  firmware: 'Firmware',
+  pcb: 'PCB Design',
+  embedded: 'Embedded',
+  software: 'Software',
+  robotics: 'Robotics',
+}
+
 export interface SpecEntry {
   label: string
   value: string
@@ -16,6 +25,7 @@ export interface ProjectLink {
 }
 
 export interface ProjectSections {
+  overview?: string
   problem?: string
   goals?: string[]
   designDecisions?: string
@@ -30,7 +40,7 @@ export interface PCBLayer {
   name: string           // e.g. 'F.Cu'
   label: string          // e.g. 'Top Copper'
   url: string            // path to PNG in /public
-  color: string          // hex tint — applied via CSS filter + mix-blend-mode
+  color: string          // hex tint - applied via CSS filter + mix-blend-mode
   defaultVisible: boolean
 }
 
@@ -55,9 +65,12 @@ export interface Subsystem {
   label: string           // e.g. 'Hardware', 'Firmware', 'Mechanical', 'Testing'
   icon: string            // lucide icon name: 'CircuitBoard' | 'Cpu' | 'Wrench' | 'FlaskConical' | 'Layers'
   summary: string         // one-line description shown in collapsed state
-  body: string            // full text shown when expanded
+  body: string            // full text shown when expanded (paragraphs split on "\n\n")
   tags?: string[]         // tech tags for this discipline
   defaultOpen?: boolean   // first item defaults to true
+  image?: string          // optional lead image shown at the top of the expanded card
+  imageCaption?: string   // optional caption under the lead image
+  reportUrl?: string      // optional PDF - renders a "Download Design Report" button at the end of the card
 }
 
 export interface PCBLayerGroup {
@@ -70,20 +83,33 @@ export interface Model3DEntry {
   url: string        // path to .glb or .obj
 }
 
+export interface GalleryItem {
+  src: string        // path to image/video in /public
+  caption?: string   // shown under the thumbnail and in the lightbox
+}
+
+export interface GalleryGroup {
+  label: string          // category heading, e.g. 'Build & Demo'
+  description?: string    // optional one-line blurb under the heading
+  items: GalleryItem[]
+}
+
 export interface ProjectData {
   slug: string
   title: string
   tagline: string
-  category: ProjectCategory
+  category: ProjectCategory             // primary category (cover fallback, sort)
+  categories?: ProjectCategory[]        // all categories - drives filter + badges when present
   tags: string[]
   date: string
   status?: string          // e.g. 'Ongoing' | 'Complete' | 'On Hold'
-  role?: string            // e.g. 'Solo — hardware, firmware, mechanical'
+  role?: string            // e.g. 'Solo - hardware, firmware, mechanical'
   featured: boolean
   coverImage: string
   images: string[]
   model3d?: string         // single model path (backward compat)
-  models3d?: Model3DEntry[] // multiple named models — overrides model3d when present
+  models3d?: Model3DEntry[] // multiple named models - overrides model3d when present
+  galleryGroups?: GalleryGroup[] // categorized, captioned gallery - overrides flat images in the Gallery tab when present
   logo?: string
   logoUrl?: string
   summary: string
@@ -92,15 +118,16 @@ export interface ProjectData {
   specs?: SpecEntry[]
   process?: ProcessStep[]
   lessons?: string[]
-  // Multi-discipline breakdown (optional — only for complex projects)
+  // Multi-discipline breakdown (optional - only for complex projects)
   subsystems?: Subsystem[]
-  // Embedded PDF report
+  // Embedded PDF report (single) or multiple named reports (shown as switchable buttons)
   reportUrl?: string
+  reports?: ProjectLink[]
   // PCB viewer extras
   pcbLayers?: PCBLayer[]
   pcbLayerGroups?: PCBLayerGroup[]  // multiple PCBs, each with their own layers
   schematic?: string     // path to SVG, PNG, or PDF schematic (single; used as download if PDF)
-  schematics?: string[]  // multiple schematic images — shown with prev/next nav
+  schematics?: string[]  // multiple schematic images - shown with prev/next nav
   bomData?: BOMEntry[]
   fabStats?: FabStats
 }

@@ -72,7 +72,7 @@ function buildLayout(w: number, h: number, cfg: MagneticConfig): {
   const n = Math.max(1, Math.min(3, Math.round(cfg.dipoleCount)))
   const poles: Pole[] = []
 
-  // Dipole arrangements — each is a list of {cx, cy, angle} where angle = direction N→S
+  // Dipole arrangements - each is a list of {cx, cy, angle} where angle = direction N→S
   if (n === 1) {
     // Horizontal dipole near center
     const cx = w * 0.5, cy = h * 0.5, half = Math.min(w, h) * 0.1
@@ -88,13 +88,13 @@ function buildLayout(w: number, h: number, cfg: MagneticConfig): {
   } else {
     // Three dipoles: triangle, each angled differently for visual variety
     const half = Math.min(w, h) * 0.075
-    // Left dipole — horizontal
+    // Left dipole - horizontal
     poles.push({ x: w * 0.28 - half, y: h * 0.55, sign: 1 })
     poles.push({ x: w * 0.28 + half, y: h * 0.55, sign: -1 })
-    // Right dipole — horizontal reversed
+    // Right dipole - horizontal reversed
     poles.push({ x: w * 0.72 + half, y: h * 0.55, sign: 1 })
     poles.push({ x: w * 0.72 - half, y: h * 0.55, sign: -1 })
-    // Top dipole — vertical
+    // Top dipole - vertical
     poles.push({ x: w * 0.5, y: h * 0.28 - half, sign: 1 })
     poles.push({ x: w * 0.5, y: h * 0.28 + half, sign: -1 })
   }
@@ -117,7 +117,7 @@ function buildLayout(w: number, h: number, cfg: MagneticConfig): {
     }
   }
 
-  // Flux dots — two per line, offset in phase
+  // Flux dots - two per line, offset in phase
   const fluxDots: FluxDot[] = []
   for (let li = 0; li < fieldLines.length; li++) {
     for (let d = 0; d < 2; d++) {
@@ -206,7 +206,7 @@ export default function MagneticBackground({ config = DEFAULT_MAGNETIC }: { conf
         ctx!.fill()
       }
 
-      // Pole markers — N filled dot, S open circle
+      // Pole markers - N filled dot, S open circle
       for (const p of poles) {
         ctx!.globalAlpha = cfg.alpha * 0.6
         ctx!.beginPath()

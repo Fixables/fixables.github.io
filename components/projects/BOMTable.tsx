@@ -108,7 +108,7 @@ export default function BOMTable({ bom }: Props) {
                   <td className="px-4 py-2 text-zinc-300">{entry.value}</td>
                   <td className="px-4 py-2 text-zinc-500 font-mono">{entry.footprint}</td>
                   <td className="px-4 py-2 text-right text-zinc-300 font-mono">{entry.qty}</td>
-                  <td className="px-4 py-2 text-zinc-600">{entry.note ?? '—'}</td>
+                  <td className="px-4 py-2 text-zinc-600">{entry.note ?? '-'}</td>
                 </tr>
               ))
             )}

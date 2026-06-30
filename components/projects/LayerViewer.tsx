@@ -97,7 +97,7 @@ export default function LayerViewer({ layers }: Props) {
           }}
         >
           {isSvgMode ? (
-            // SVG mode: show the selected layer directly — tracespace SVGs are already colored composites
+            // SVG mode: show the selected layer directly - tracespace SVGs are already colored composites
             activeLayer && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -108,7 +108,7 @@ export default function LayerViewer({ layers }: Props) {
               />
             )
           ) : (
-            // PNG mode: monochrome white-on-black — tint with color overlay + multiply, screen-composite layers
+            // PNG mode: monochrome white-on-black - tint with color overlay + multiply, screen-composite layers
             layers.map(layer => (
               <div
                 key={layer.name}

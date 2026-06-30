@@ -13,8 +13,8 @@ export default function SkillsGrid() {
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {skillCategories.map((category, i) => (
-          <AnimatedReveal key={category.id} delay={i * 0.08}>
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+          <AnimatedReveal key={category.id} delay={i * 0.08} className="h-full">
+            <div className="h-full bg-zinc-900 border border-zinc-800 rounded-xl p-6">
               <div className="flex items-center gap-2 mb-4">
                 <span
                   className="w-2 h-2 rounded-full flex-shrink-0"

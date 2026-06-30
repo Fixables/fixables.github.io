@@ -4,7 +4,7 @@ export interface CircuitConfig {
   nodeAlpha: number       // junction dot opacity
   pulseAlpha: number      // moving pulse opacity
   pulseSpeedMult: number  // speed multiplier (0.5 – 3)
-  cellSize: number        // target cell size px — controls density
+  cellSize: number        // target cell size px - controls density
   jitter: number          // 0–0.45, how far nodes stray from grid
   skipProb: number        // 0–0.7, probability of omitting an edge
   crossProb: number       // 0–0.4, probability of diagonal cross-link
@@ -16,7 +16,7 @@ export interface CircuitConfig {
 
 export interface BulbConfig {
   color: string
-  cursorRadius: number    // px — cursor charges bulbs within this range
+  cursorRadius: number    // px - cursor charges bulbs within this range
   decay: number           // charge lost per ms
   spreadFactor: number    // fraction of charge passed to wire neighbors
   glowMult: number        // multiplier on all glow alpha values
@@ -27,30 +27,30 @@ export interface BulbConfig {
 
 export interface OscilloscopeConfig {
   color: string
-  gridAlpha: number       // 0.04 — grid line opacity
-  waveAlpha: number       // 0.22 — waveform opacity
-  waveCount: number       // 2 — number of channels (1-3)
-  speed: number           // 1 — scroll speed multiplier
-  glowMult: number        // 1 — glow intensity multiplier
-  heightFraction: number  // 0.45 — fraction of viewport height to fill (hero treatment)
+  gridAlpha: number       // 0.04 - grid line opacity
+  waveAlpha: number       // 0.22 - waveform opacity
+  waveCount: number       // 2 - number of channels (1-3)
+  speed: number           // 1 - scroll speed multiplier
+  glowMult: number        // 1 - glow intensity multiplier
+  heightFraction: number  // 0.45 - fraction of viewport height to fill (hero treatment)
 }
 
 export interface CpuConfig {
   color: string
-  traceAlpha: number      // 0.09 — trace line opacity
-  packetAlpha: number     // 0.55 — data packet glow opacity
-  coreAlpha: number       // 0.12 — internal chip block opacity
-  traceCount: number      // 14 — traces per side of chip (total 4 sides)
-  speed: number           // 1 — packet speed multiplier
+  traceAlpha: number      // 0.09 - trace line opacity
+  packetAlpha: number     // 0.55 - data packet glow opacity
+  coreAlpha: number       // 0.12 - internal chip block opacity
+  traceCount: number      // 14 - traces per side of chip (total 4 sides)
+  speed: number           // 1 - packet speed multiplier
 }
 
 export interface EMFieldConfig {
   color: string
   particleCount: number   // 80
-  chargeCount: number     // 2 — number of ± charge pairs (so 2 = 4 actual charges)
-  trailLength: number     // 12 — particle trail steps
-  alpha: number           // 0.28 — overall particle/trail opacity
-  speed: number           // 1 — particle movement speed multiplier
+  chargeCount: number     // 2 - number of ± charge pairs (so 2 = 4 actual charges)
+  trailLength: number     // 12 - particle trail steps
+  alpha: number           // 0.28 - overall particle/trail opacity
+  speed: number           // 1 - particle movement speed multiplier
 }
 
 export interface SignalFlowConfig {
@@ -58,8 +58,8 @@ export interface SignalFlowConfig {
   wireAlpha: number       // 0.07
   signalAlpha: number     // 0.5
   nodeAlpha: number       // 0.1
-  nodeCount: number       // 14 — number of nodes
-  speed: number           // 1 — signal speed multiplier
+  nodeCount: number       // 14 - number of nodes
+  speed: number           // 1 - signal speed multiplier
 }
 
 export interface MagneticConfig {

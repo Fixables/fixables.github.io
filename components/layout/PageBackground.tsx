@@ -66,7 +66,7 @@ export default function PageBackground() {
 
     if (candidates.length === 0) { setBgId(null); return }
 
-    // Always pick fresh on mount — no session cache so refresh truly randomizes
+    // Always pick fresh on mount - no session cache so refresh truly randomizes
     const chosen = candidates[Math.floor(Math.random() * candidates.length)]
     setBgId(chosen)
   }, [pathname])

@@ -48,7 +48,7 @@ function SubSelector({ items, active, onSelect }: {
 }
 
 export default function PCBTabViewer({ project }: Props) {
-  // Resolve 3D models — models3d takes priority over model3d
+  // Resolve 3D models - models3d takes priority over model3d
   const allModels = project.models3d?.length
     ? project.models3d
     : project.model3d
@@ -56,7 +56,7 @@ export default function PCBTabViewer({ project }: Props) {
       : []
   const has3D = allModels.length > 0
 
-  // Resolve layer groups — pcbLayerGroups takes priority over pcbLayers
+  // Resolve layer groups - pcbLayerGroups takes priority over pcbLayers
   const allLayerGroups = project.pcbLayerGroups?.length
     ? project.pcbLayerGroups
     : project.pcbLayers?.length

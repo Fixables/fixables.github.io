@@ -13,13 +13,15 @@ export default function ProjectsPage() {
 
   const filtered = useMemo(() => {
     if (activeCategory === 'all') return projects
-    return projects.filter((p) => p.category === activeCategory)
+    return projects.filter((p) => (p.categories ?? [p.category]).includes(activeCategory))
   }, [activeCategory])
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: projects.length }
     for (const p of projects) {
-      c[p.category] = (c[p.category] ?? 0) + 1
+      for (const cat of p.categories ?? [p.category]) {
+        c[cat] = (c[cat] ?? 0) + 1
+      }
     }
     return c
   }, [])

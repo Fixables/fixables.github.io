@@ -97,11 +97,11 @@ export default function PCBViewer({ modelPath, className = '' }: PCBViewerProps)
         onPointerDown={handleInteraction}
         onWheel={handleInteraction}
       >
-        <Suspense fallback={<Loader />}>
+        <Suspense key={modelPath} fallback={<Loader />}>
           <Environment preset="studio" />
           <ambientLight intensity={0.4} />
           <directionalLight position={[5, 5, 5]} intensity={1} />
-          <Model url={modelPath} />
+          <Model key={modelPath} url={modelPath} />
           <OrbitControls
             autoRotate={autoRotate}
             autoRotateSpeed={0.8}

@@ -1,9 +1,9 @@
-'use client'
+"use client";
 
-import { motion } from 'framer-motion'
-import { ArrowRight, Download, MapPin, Briefcase } from 'lucide-react'
-import Link from 'next/link'
-import Image from 'next/image'
+import { motion } from "framer-motion";
+import { ArrowRight, Download, MapPin, Briefcase } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
 
 const container = {
   hidden: {},
@@ -12,12 +12,16 @@ const container = {
       staggerChildren: 0.1,
     },
   },
-}
+};
 
 const item = {
   hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] } },
-}
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] },
+  },
+};
 
 export default function Hero() {
   return (
@@ -49,28 +53,30 @@ export default function Hero() {
               variants={item}
               className="font-mono text-xs text-sky-400 tracking-widest uppercase mb-3"
             >
-              Electrical Engineering @ UBC
+              4th Year Electrical Engineering | UBC Vancouver
             </motion.p>
 
             <motion.h1
               variants={item}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-50 tracking-tight leading-tight mb-5"
             >
-              I'm Andy Setiawan
+              Andy Setiawan
             </motion.h1>
 
             <motion.p
               variants={item}
               className="text-lg sm:text-xl text-zinc-300 leading-relaxed mb-3 max-w-2xl"
             >
-              Firmware, PCBs, and embedded systems — from BLDC motor control to IoT instrumentation.
+              PCB Design, Automation, Robotics - from BLDC motor control to IoT
+              instrumentation.
             </motion.p>
 
             <motion.p
               variants={item}
               className="text-base text-zinc-500 leading-relaxed mb-7 max-w-xl"
             >
-              I love building things, breaking things, and figuring out why they broke.
+              I love taking things apart, understanding how they work, and
+              automating the boring parts so I can build better things.
             </motion.p>
 
             {/* Availability strip */}
@@ -82,12 +88,16 @@ export default function Hero() {
                 <MapPin size={14} className="text-sky-400" />
                 Vancouver, BC
               </span>
-              <span className="text-zinc-700" aria-hidden>·</span>
+              <span className="text-zinc-700" aria-hidden>
+                ·
+              </span>
               <span className="inline-flex items-center gap-1.5">
                 <Briefcase size={14} className="text-sky-400" />
-                Seeking Summer 2026 internships
+                Seeking Internships
               </span>
-              <span className="text-zinc-700" aria-hidden>·</span>
+              <span className="text-zinc-700" aria-hidden>
+                ·
+              </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-60 animate-ping motion-reduce:hidden" />
@@ -97,7 +107,10 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            <motion.div variants={item} className="flex flex-wrap gap-4 justify-center sm:justify-start">
+            <motion.div
+              variants={item}
+              className="flex flex-wrap gap-4 justify-center sm:justify-start"
+            >
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-sky-400 text-zinc-950 font-semibold rounded-lg hover:bg-sky-300 transition-colors text-sm"
@@ -115,5 +128,5 @@ export default function Hero() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

@@ -25,7 +25,7 @@ export default function HeroBackground() {
       }
     } catch { /* ignore */ }
 
-    // No override — mobile always gets circuit (passive pulses look great); desktop randomizes
+    // No override - mobile always gets circuit (passive pulses look great); desktop randomizes
     setMode(mobile ? 'circuit' : (Math.random() < 0.5 ? 'circuit' : 'bulb'))
   }, [])
 

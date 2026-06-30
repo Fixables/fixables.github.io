@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  ChevronDown,
+  ChevronDown, Download,
   CircuitBoard, Cpu, Wrench, FlaskConical, Layers,
   type LucideIcon,
 } from 'lucide-react'
@@ -55,11 +55,39 @@ export default function SubsystemsAccordion({ items }: { items: Subsystem[] }) {
                   className="overflow-hidden"
                 >
                   <div className="px-5 pb-5 border-t border-zinc-800">
-                    <p className="text-zinc-400 text-sm leading-relaxed mt-4">{item.body}</p>
+                    <div className="space-y-3 mt-4">
+                      {item.body.split('\n\n').map((para, p) => (
+                        <p key={p} className="text-zinc-400 text-sm leading-relaxed">{para.trim()}</p>
+                      ))}
+                    </div>
                     {item.tags && item.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-3">
                         {item.tags.map(tag => <TechBadge key={tag} label={tag} />)}
                       </div>
+                    )}
+                    {item.reportUrl && (
+                      <a
+                        href={item.reportUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-zinc-800 border border-zinc-700 text-zinc-300 text-sm rounded-lg hover:border-sky-400 hover:text-sky-400 transition-colors"
+                      >
+                        <Download size={13} /> Download {item.label} Design Report
+                      </a>
+                    )}
+                    {item.image && (
+                      <figure className="mt-5 mx-auto max-w-xs text-center">
+                        <a href={item.image} target="_blank" rel="noopener noreferrer" className="block">
+                          <img
+                            src={item.image}
+                            alt={item.imageCaption ?? `${item.label} diagram`}
+                            className="mx-auto max-h-56 w-auto rounded-lg border border-zinc-800 bg-zinc-100 object-contain hover:border-sky-400/60 transition-colors"
+                          />
+                        </a>
+                        {item.imageCaption && (
+                          <figcaption className="mt-2 text-xs text-zinc-500">{item.imageCaption}</figcaption>
+                        )}
+                      </figure>
                     )}
                   </div>
                 </motion.div>

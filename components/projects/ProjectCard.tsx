@@ -24,9 +24,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           )}
         </div>
         <div className="p-5">
-          <div className="flex items-start justify-between gap-3 mb-3">
-            <TechBadge label={project.category} variant="category" />
-            <span className="font-mono text-xs text-zinc-500">{project.date}</span>
+          <div className="flex items-center justify-end mb-2">
+            <span className="font-mono text-xs text-zinc-500 flex-shrink-0">{project.date}</span>
+          </div>
+          <div className="flex flex-nowrap gap-1.5 overflow-x-auto mb-3 -mx-1 px-1">
+            {(project.categories ?? [project.category]).map((c) => (
+              <TechBadge key={c} label={c} variant="category" />
+            ))}
           </div>
           <h3 className="text-base font-semibold text-zinc-50 mb-2 group-hover:text-sky-400 transition-colors leading-snug">
             {project.title}

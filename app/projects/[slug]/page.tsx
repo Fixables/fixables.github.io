@@ -19,7 +19,7 @@ export function generateMetadata({ params }: PageProps) {
   const project = getProjectBySlug(params.slug)
   if (!project) return {}
   return {
-    title: `${project.title} — Andy Setiawan`,
+    title: `${project.title} - Andy Setiawan`,
     description: project.tagline,
   }
 }
@@ -61,7 +61,9 @@ export default function ProjectPage({ params }: PageProps) {
             {/* Left: text */}
             <div className={project.coverImage ? 'lg:col-span-3' : ''}>
               <div className="flex flex-wrap items-center gap-3 mb-5">
-                <TechBadge label={project.category} variant="category" />
+                {(project.categories ?? [project.category]).map((c) => (
+                  <TechBadge key={c} label={c} variant="category" />
+                ))}
                 <span className="font-mono text-sm text-zinc-500">{project.date}</span>
                 {project.status && <StatusBadge status={project.status} />}
               </div>
@@ -126,7 +128,11 @@ export default function ProjectPage({ params }: PageProps) {
                 <dl className="space-y-4">
                   <div>
                     <dt className="text-xs text-zinc-600 mb-1">Category</dt>
-                    <dd><TechBadge label={project.category} variant="category" /></dd>
+                    <dd className="flex flex-wrap gap-1.5">
+                      {(project.categories ?? [project.category]).map((c) => (
+                        <TechBadge key={c} label={c} variant="category" />
+                      ))}
+                    </dd>
                   </div>
                   <div>
                     <dt className="text-xs text-zinc-600 mb-1">Year</dt>

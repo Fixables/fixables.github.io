@@ -265,7 +265,7 @@ export default function SignalFlowBackground({ config = DEFAULT_SIGNALFLOW }: { 
         if (sig.active) {
           sig.t += sig.speed * cfg.speed * delta
           if (sig.t >= 1) {
-            // Arrived — trigger glow on target node
+            // Arrived - trigger glow on target node
             nodes[e.b].glow = 1
             sig.active = false
             sig.t = -1

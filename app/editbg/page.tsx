@@ -51,12 +51,12 @@ const PAGE_LABELS: Record<PageId, string> = { home: 'Home', experience: 'Exp', p
 const BG_META: Record<BgId, { name: string; desc: string }> = {
   circuit:     { name: 'Circuit Traces',   desc: 'Grid nodes + orthogonal traces + pulses' },
   bulb:        { name: 'Bulb Network',     desc: 'Cursor charges nearby nodes (scroll-parallax)' },
-  oscilloscope:{ name: 'Oscilloscope',     desc: 'Scrolling waveforms — hero region only' },
+  oscilloscope:{ name: 'Oscilloscope',     desc: 'Scrolling waveforms - hero region only' },
   cpu:         { name: 'CPU Die',          desc: 'Chip with radiating traces + packets (opt-in)' },
   emfield:     { name: 'EM Field',         desc: 'Particles following dipole field lines' },
   signalflow:  { name: 'Signal Flow',      desc: 'Datapath nodes with propagating signals' },
   magnetic:    { name: 'Magnetic Dipoles', desc: 'Static field lines with animated flux' },
-  vectorfield: { name: 'Vector Field',     desc: 'Slow vortex — mouse aligns nearby vectors' },
+  vectorfield: { name: 'Vector Field',     desc: 'Slow vortex - mouse aligns nearby vectors' },
 }
 
 // ── main ─────────────────────────────────────────────────────────
@@ -151,7 +151,7 @@ export default function EditBgPage() {
           <p className="text-zinc-400 text-sm mb-2">Hey there! 👋</p>
           <h1 className="text-4xl font-bold text-zinc-50 tracking-tight leading-tight mb-3">I&apos;m Andy Setiawan</h1>
           <p className="text-zinc-400 text-sm max-w-xs leading-relaxed">
-            EE student at UBC — I build firmware, PCBs, and robots.
+            EE student at UBC - I build firmware, PCBs, and robots.
           </p>
           <div className="flex gap-3 mt-5">
             <span className="px-4 py-2 bg-sky-400 text-zinc-950 text-xs font-semibold rounded-lg">See my work</span>
@@ -160,7 +160,7 @@ export default function EditBgPage() {
         </div>
       </div>
 
-      {/* ── LEFT PANEL — background list ──────────────── */}
+      {/* ── LEFT PANEL - background list ──────────────── */}
       <aside className="absolute top-0 left-0 h-full w-[250px] z-20 bg-zinc-950/90 backdrop-blur-md border-r border-zinc-800 flex flex-col overflow-hidden">
         <div className="px-4 pt-4 pb-3 border-b border-zinc-800 flex-shrink-0">
           <Link href="/" className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 hover:text-sky-400 transition-colors mb-2">
@@ -235,7 +235,7 @@ export default function EditBgPage() {
         </div>
       </aside>
 
-      {/* ── RIGHT PANEL — config sliders ──────────────── */}
+      {/* ── RIGHT PANEL - config sliders ──────────────── */}
       <aside className="absolute top-0 right-0 h-full w-[300px] z-20 bg-zinc-950/90 backdrop-blur-md border-l border-zinc-800 flex flex-col overflow-hidden">
         <div className="px-4 pt-4 pb-3 border-b border-zinc-800 flex-shrink-0">
           <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">Configure</p>
@@ -244,7 +244,7 @@ export default function EditBgPage() {
 
         <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
 
-          {/* Color — shared */}
+          {/* Color - shared */}
           <div className="space-y-1">
             <span className="text-[11px] text-zinc-400">Color</span>
             <div className="flex items-center gap-3">

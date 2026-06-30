@@ -169,7 +169,7 @@ export default function EMFieldBackground({ config = DEFAULT_EMFIELD }: { config
       const cfg = configRef.current
       const trailLen = Math.max(2, Math.round(cfg.trailLength))
 
-      // Move charges — drift slowly, bounce off edges
+      // Move charges - drift slowly, bounce off edges
       for (const c of charges) {
         c.x += c.vx * delta
         c.y += c.vy * delta
