@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ExperienceEntry } from "@/types/experience";
 import AnimatedReveal from "@/components/ui/AnimatedReveal";
@@ -76,12 +77,16 @@ export default function TimelineEntry({ entry }: TimelineEntryProps) {
             <div className="space-y-4">
               {entry.highlightGroups.map((group) => (
                 <div key={group.title}>
-                  <div className="flex items-center gap-2 mb-1.5">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <h4 className="text-sm font-semibold text-zinc-200">
-                      {group.title}
+                      {group.projectSlug ? (
+                        <Link href={`/projects/${group.projectSlug}`} className="text-sky-400 underline underline-offset-4 hover:text-sky-300">
+                          {group.title}
+                        </Link>
+                      ) : group.title}
                     </h4>
                     {group.badge && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-sky-400 bg-sky-400/10 border border-sky-400/20 px-1.5 py-0.5 rounded">
+                      <span className="text-xs font-mono text-sky-400 bg-sky-400/10 border border-sky-400/20 px-1.5 py-0.5 rounded">
                         {group.badge}
                       </span>
                     )}

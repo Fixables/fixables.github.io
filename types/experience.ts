@@ -2,6 +2,7 @@ export type ExperienceType = 'work' | 'education' | 'design-team' | 'volunteer'
 
 export interface HighlightGroup {
   title: string
+  projectSlug?: string
   badge?: string
   items: string[]
 }

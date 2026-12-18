@@ -13,6 +13,8 @@ export const experience: ExperienceEntry[] = [
     highlights: [
       "Indonesia Maju Scholarship Awardee - CAD $400,000+ full-ride, funded by Indonesia's Ministry of Education (MoECRT).",
       "Dean's List.",
+      "Novarc Technologies Award in Engineering.",
+      "Martin Sikes Memorial Service Award (ECE).",
       "Faculty of Applied Science International Student Scholarship.",
       "Kenneth George VanSacker Memorial Scholarship.",
     ],
@@ -40,7 +42,7 @@ export const experience: ExperienceEntry[] = [
     role: "ELEC 201 Teaching Assistant",
     location: "Vancouver, BC",
     startDate: "Sept 2025",
-    endDate: "April 2026",
+    endDate: "Present",
     highlights: [
       "Led lab sessions for 50+ students in circuit fundamentals - SC/OC tests, Thevenin equivalents, circuit design, power calculation, and breadboard troubleshooting using power supply, oscilloscope, and signal generator.",
       "Mentored students on transistors, diodes, rectifiers, 555 timer oscillators, and op-amps by comparing real vs. theoretical circuit behaviour to build intuition.",
@@ -79,15 +81,26 @@ export const experience: ExperienceEntry[] = [
     id: "open-robotics",
     type: "design-team",
     organization: "Open Robotics, UBC",
-    role: "Lead & Lab Manager",
+    role: "Haptic Rendering Exoskeleton Lead & Lab Manager",
     location: "Vancouver, BC",
     startDate: "Sept 2023",
     endDate: "Present",
     highlightGroups: [
       {
-        title: "Haptic Knob",
+        title: "HETRA · Haptic Rendering Exoskeleton Lead",
+        projectSlug: "hetra",
+        badge: "Apr 2026 – Present",
         items: [
-          "Developed ESP32 firmware using dual-core FreeRTOS to coordinate motor control, sensor sampling, and SPI OLED display tasks with deterministic timing and clean task separation.",
+          "Lead electrical and mechanical design for a 12-person team developing a wearable that feeds a remote gripper’s force back to the operator.",
+          "Coordinate integration with the firmware co-lead and review how motor control, sensing and the finger mechanism fit together.",
+        ],
+      },
+      {
+        title: "Haptic Knob · Firmware Lead",
+        projectSlug: "haptic-knob",
+        badge: "Sept 2025 – Apr 2026",
+        items: [
+          "Led a four-person firmware team developing a 1 kHz control loop on an ESP32-S3 with FreeRTOS.",
           "Implemented closed-loop BLDC motor control using current sensing, encoder feedback, and PID/FOC to generate haptic torque emulating R, L, C, and diode circuit behaviour.",
           "Generated technical documentation including system block diagrams, I/O definitions, signal mapping, and test procedures for cross-team integration.",
         ],
@@ -98,11 +111,6 @@ export const experience: ExperienceEntry[] = [
           "Designed the robot power safety architecture and completed schematic capture + 2-layer PCB layout in Altium with relays and protection circuitry for fail-safe power isolation.",
           "Validated cutoff performance using LTSpice simulations and custom testbenches - achieved less than 50ms response time from emergency-button actuation to full power isolation.",
         ],
-      },
-      {
-        title: "6DOF Teleoperated Arm",
-        badge: "Soon!",
-        items: [],
       },
     ],
     tags: [
@@ -125,7 +133,7 @@ export const experience: ExperienceEntry[] = [
     role: "Instrumentation Team",
     location: "Vancouver, BC",
     startDate: "Sept 2025",
-    endDate: "May 2026",
+    endDate: "Apr 2026",
     highlightGroups: [
       {
         title: "BrewBox",

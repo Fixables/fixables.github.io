@@ -1,14 +1,10 @@
 'use client'
 
-import type { ProjectCategory } from '@/types/project'
+import { categoryLabels, type ProjectCategory } from '@/types/project'
 
 const categories: { value: 'all' | ProjectCategory; label: string }[] = [
   { value: 'all', label: 'All' },
-  { value: 'firmware', label: 'Firmware' },
-  { value: 'pcb', label: 'PCB Design' },
-  { value: 'embedded', label: 'Embedded' },
-  { value: 'robotics', label: 'Robotics' },
-  { value: 'software', label: 'Software' },
+  ...Object.entries(categoryLabels).map(([value, label]) => ({ value: value as ProjectCategory, label })),
 ]
 
 interface ProjectFilterProps {
@@ -19,26 +15,23 @@ interface ProjectFilterProps {
 
 export default function ProjectFilter({ active, onChange, counts }: ProjectFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
       {categories.map((cat) => {
         const isActive = active === cat.value
         const count = counts[cat.value] ?? 0
         return (
           <button
             key={cat.value}
+            aria-pressed={isActive}
             onClick={() => onChange(cat.value)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+            className={`px-4 py-2 min-h-11 rounded-lg border text-sm font-medium transition-colors duration-200 ${
               isActive
-                ? 'bg-sky-400 text-zinc-950'
-                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+                ? 'bg-sky-400 border-transparent text-zinc-950'
+                : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
             }`}
           >
             {cat.label}
-            {cat.value !== 'all' && (
-              <span className={`ml-1.5 font-mono text-xs ${isActive ? 'text-zinc-800' : 'text-zinc-600'}`}>
-                {count}
-              </span>
-            )}
+            <span className="ml-1.5 font-mono text-xs">{count}</span>
           </button>
         )
       })}

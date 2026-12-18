@@ -27,13 +27,13 @@ export default function ProjectsPage() {
   }, [])
 
   return (
-    <PageWrapper>
+    <PageWrapper className="relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-24">
         <div className="mb-12">
           <SectionHeading
             label="PROJECTS"
             heading="All Projects"
-            subheading="Firmware, PCB design, embedded systems, and robotics."
+            subheading="Firmware, PCB design, embedded systems, robotics and power electronics."
           />
         </div>
         <div className="mb-8">

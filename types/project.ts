@@ -1,4 +1,4 @@
-export type ProjectCategory = 'firmware' | 'pcb' | 'embedded' | 'software' | 'robotics'
+export type ProjectCategory = 'firmware' | 'pcb' | 'embedded' | 'software' | 'robotics' | 'power-electronics'
 
 // Display labels for categories (Title Case, matches the filter buttons)
 export const categoryLabels: Record<ProjectCategory, string> = {
@@ -7,6 +7,7 @@ export const categoryLabels: Record<ProjectCategory, string> = {
   embedded: 'Embedded',
   software: 'Software',
   robotics: 'Robotics',
+  'power-electronics': 'Power Electronics',
 }
 
 export interface SpecEntry {
@@ -26,6 +27,7 @@ export interface ProjectLink {
 
 export interface ProjectSections {
   overview?: string
+  contributions?: string[]
   problem?: string
   goals?: string[]
   designDecisions?: string
@@ -94,6 +96,23 @@ export interface GalleryGroup {
   items: GalleryItem[]
 }
 
+export interface ProjectFigure {
+  src: string
+  label?: string
+  alt: string
+  caption: string
+}
+
+export interface ProjectStudy {
+  heading?: string
+  figures: [ProjectFigure, ...ProjectFigure[]]
+  contributions: string[]
+  design: { title: string; text: string | string[] }[]
+  testing: { title: string; text: string }[]
+  captures?: { section: 'design' | 'testing'; label: string; figures: ProjectFigure[] }
+  reportPages?: string
+}
+
 export interface ProjectData {
   slug: string
   title: string
@@ -106,6 +125,7 @@ export interface ProjectData {
   role?: string            // e.g. 'Solo - hardware, firmware, mechanical'
   featured: boolean
   coverImage: string
+  previewVideo?: { src: string; alt: string; label: string }
   images: string[]
   model3d?: string         // single model path (backward compat)
   models3d?: Model3DEntry[] // multiple named models - overrides model3d when present
@@ -114,6 +134,7 @@ export interface ProjectData {
   logoUrl?: string
   summary: string
   sections: ProjectSections
+  study?: ProjectStudy
   links: ProjectLink[]
   specs?: SpecEntry[]
   process?: ProcessStep[]

@@ -1,12 +1,15 @@
 import type { ProjectData } from "@/types/project";
+import { anyload, hetra, powerElectronics } from "./projectStudies";
 
 export const projects: ProjectData[] = [
+  hetra,
+  anyload,
   // ── 1. Haptic Knob ────────────────────────────────────────────────
   {
     slug: "haptic-knob",
     title: "Haptic Knob",
     tagline:
-      "BLDC haptic knob that lets you physically feel circuit components",
+      "A motorized knob turns circuit behaviour into something you can feel. I led the four-person firmware team behind its five haptic modes.",
     category: "firmware",
     categories: ["firmware", "pcb", "robotics"],
     tags: [
@@ -18,9 +21,9 @@ export const projects: ProjectData[] = [
       "C++",
       "Motor Control",
     ],
-    date: "Sept 2025 - May 2026",
-    status: "Ongoing",
-    role: "Firmware Co-Lead - designed and implemented the full firmware stack: FreeRTOS task architecture, SimpleFOC integration, haptic model encoding, and hardware drivers (MT6701 encoder, MCP3204 ADC)",
+    date: "Sept 2025 – Apr 2026",
+    status: "Prototype tested",
+    role: "Firmware Lead - led the four-person team working on FreeRTOS task architecture, SimpleFOC integration, haptic model encoding, and hardware drivers (MT6701 encoder, MCP3204 ADC)",
     featured: true,
     coverImage: "/assets/projects/haptic-knob/knob_assembled.jpeg",
     images: [
@@ -57,7 +60,11 @@ export const projects: ProjectData[] = [
       "Here's the idea: what if a capacitor felt like a spring? An inductor like resistance to acceleration? A diode like a one-way ratchet? That's exactly what this knob does. It's a 3-phase BLDC motor running Field-Oriented Control on an ESP32-S3, and the firmware computes a real-time torque command that mimics circuit behaviour. Turn it past zero and it springs back (V = Q/C). Spin it fast and it pushes back like a damper (V = Rω). The motor becomes a haptic voltage source. The math is just the electrical-to-mechanical analogy from first-year physics - the fun part is that with a tight control loop (1 kHz inner / 200 Hz haptic model), it actually feels right.",
     sections: {
       overview:
-        "The Haptic Knob is an Open Robotics project that asks a simple question: what if you could feel a circuit? It's a 3-phase BLDC motor running Field-Oriented Control on an ESP32-S3, with firmware that maps circuit laws onto torque you feel in your hand - turn it and a capacitor feels like a spring, an inductor fights acceleration, a diode ratchets one way. I'm the firmware co-lead, so I own the FreeRTOS task architecture, the SimpleFOC integration, the five haptic models, and the encoder and ADC drivers. It's still ongoing as we tune how each component feels in-hand.",
+        "Turn the knob in capacitor mode and it pulls back like a spring. Switch to resistor mode and it gets harder to turn as you spin faster. We tested five models on the same hardware by changing how the motor responds to position, speed and acceleration.",
+      contributions: [
+        "I led the firmware team and designed the FreeRTOS tasks for motor control, telemetry and fault handling.",
+        "I integrated SimpleFOC with the angle encoder and phase current measurements, then tuned the haptic profiles.",
+      ],
       goals: [
         "Implement FOC via SimpleFOC for smooth, silent torque control at low RPM",
         "Encode R, L, C, RLC, and Diode behaviour as distinct haptic torque profiles",
@@ -67,9 +74,9 @@ export const projects: ProjectData[] = [
       designDecisions:
         "FOC chosen over six-step commutation for torque smoothness - cogging noise from simpler PWM approaches would break the haptic illusion. A merged single-task architecture (ControlTask on Core 0) runs both the 1 kHz inner motor loop and the 200 Hz haptic model update using a deterministic counter, avoiding cross-task scheduling jitter. Low-pass filters with deadbands clean up encoder quantisation noise in velocity and acceleration signals. A WatchdogTask monitors heartbeat timestamps and latches a fault flag to stop the motor if the control loop stalls.",
       validation:
-        "Phase currents verified on oscilloscope for three-phase balance. End-to-end haptic latency measured at < 2 ms. All five haptic profiles (R, L, C, RLC, Diode) tested subjectively for naturalness. FOC confirmed to eliminate cogging noise present in six-step commutation. Watchdog fault latch tested by deliberately stalling the control loop.",
+        "We checked the balance of the three phase currents on an oscilloscope and deliberately stalled the control loop to test the watchdog. A Python serial tool let us tune each profile by feel without reflashing the controller.",
       results:
-        "Smooth, silent haptic feedback across all five profiles. < 2 ms end-to-end latency. FOC eliminated cogging. Haptic analogies feel perceptually correct: the capacitor profile genuinely feels like winding a spring, the diode profile hard-blocks motion in one direction.",
+        "We measured less than 2 ms from input to torque response. Field-oriented control removed the cogging noise we heard with six-step commutation. The five profiles produced distinct responses, from a spring-like return in capacitor mode to one-way resistance in diode mode.",
     },
     specs: [
       { label: "MCU", value: "ESP32-S3 (FH4R2)" },
@@ -152,13 +159,12 @@ export const projects: ProjectData[] = [
     links: [{ label: "GitHub", url: "https://github.com/Fixables" }],
     subsystems: [
       {
-        label: "Hardware",
+        label: "Electrical",
         icon: "CircuitBoard",
         summary:
           "ESP32-S3, MT6701 encoder, MCP3204 ADC, 3-phase gate driver, 5 V supply",
         body: "The board centres on an ESP32-S3 (FH4R2 package). Rotor position is read by an MT6701 magnetic encoder over SSI (SPI bus 2). Three-phase currents are sensed via 10.7 mΩ low-side shunts amplified 50× and digitised by an MCP3204 12-bit SPI ADC (SPI bus 1). Gate drive runs from a dedicated rail; the logic side is 3.3 V from an LDO.",
         tags: ["ESP32-S3", "MT6701", "MCP3204", "SPI", "Current Sensing"],
-        defaultOpen: true,
       },
       {
         label: "Firmware",
@@ -181,14 +187,6 @@ export const projects: ProjectData[] = [
           "Low-pass Filter",
         ],
       },
-      {
-        label: "Testing",
-        icon: "FlaskConical",
-        summary:
-          "Oscilloscope phase verification, haptic latency, profile tuning",
-        body: "Phase currents were verified on an oscilloscope to confirm balanced three-phase excitation. End-to-end haptic latency (input → torque response) measured at < 2 ms. Profiles were tuned iteratively by feel - physical accuracy alone is not enough, each model needed empirical parameter adjustment. A Python serial tuner script allows runtime gain changes without reflashing.",
-        tags: ["Oscilloscope", "Latency Measurement", "Python", "Serial Tuner"],
-      },
     ],
   },
 
@@ -197,7 +195,7 @@ export const projects: ProjectData[] = [
     slug: "robomaestro",
     title: "RoboMaestro",
     tagline:
-      "Autonomous robot that plays songs on a digital piano keyboard by itself",
+      "RoboMaestro plays a digital piano by moving a robotic hand along the keyboard. A controller times each key press to a programmed song.",
     category: "pcb",
     categories: ["firmware", "pcb", "embedded", "robotics"],
     tags: [
@@ -209,7 +207,8 @@ export const projects: ProjectData[] = [
       "Power Electronics",
       "PCB",
     ],
-    date: "Jan 2026 - April 2026",
+    date: "Jan 2026 – Apr 2026",
+    status: "Complete",
     featured: true,
     coverImage: "/assets/projects/robomaestro/pcb_thumbnail.jpeg",
     images: [
@@ -470,37 +469,20 @@ export const projects: ProjectData[] = [
       },
     ],
     summary:
-      "Most motor driver projects slap an L298N on a breadboard and call it done - but that hides every interesting decision. So I designed one from scratch in Altium: discrete N-channel MOSFETs in an H-bridge, bootstrap circuits for the high-side gate drive, level shifters from 3.3 V logic to 12 V gate domain, and the kind of decoupling network you only learn about after you've watched a half-bridge ring like crazy on an oscilloscope. The board is a 2-layer Altium design with deliberate plane separation: power on the bottom (≥5 A traces), logic on top, ground pour tying it all together. The point was less 'spin a motor' and more 'understand exactly why fast switching is hard.'",
+      "Our six-person team built a belt-driven carriage with solenoids for pressing the keys. The controller has to move the hand into position before each note. We verified the drive electronics on the bench, but an encoder fault cut short closed-loop testing.",
     sections: {
-      // Paragraphs are separated by "\n\n"; lines within a paragraph are joined
-      // (leading-space continuations), so wrapping here does not change the rendered text.
       overview:
-        "There are a few critical issues with playing the piano. An" +
-        " individual needs to first know how to read sheet music, learn which" +
-        " piano keys correspond to which notes, and after all that, they still" +
-        " must physically sit there and play music. This takes time, energy," +
-        " and commitment - valuable resources which engineering students" +
-        " simply cannot spare." +
-        "\n\n" +
-        "One solution immediately comes to mind which addresses all these" +
-        " requirements - RoboMaestro. With the implementation of such a" +
-        " device, an individual would simply be able to set it down next to a" +
-        " piano, pick a song, and get on with their work while being serenaded" +
-        " by beautiful melodies produced from our team's blood, sweat, tears," +
-        " hard work, and unadulterated genius. - excerpt from s. shivji" +
-        "\n\n" +
-        "RoboMaestro is a six-person build where we had to make a robot that" +
-        " plays a song on a digital keyboard entirely on its own. I was on the" +
-        " circuit team in which we designed the robot's custom PCBs in Altium" +
-        " and I also handled the brains and the music: programming the MCU," +
-        " calibrating the PID controller, and transcribing the songs the robot" +
-        " plays.",
+        "Our six-person team built a belt-driven carriage with solenoids for pressing the keys. The controller has to move the hand into position before each note. We verified the drive electronics on the bench, but an encoder fault cut short closed-loop testing.",
+      contributions: [
+        "I helped design the custom PCBs in Altium and worked on the motor and actuator drive circuits.",
+        "I programmed the controller, tuned the position loop and transcribed the songs into key commands.",
+      ],
       designDecisions:
         "Discrete MOSFET H-bridge chosen for full control over gate-drive timing and dead-time. Gate-drive networks with decoupling suppression reduce switching noise. Level shifting handles high-side drive.",
       pcbHighlights:
         "2-layer PCB in Altium. Gate-drive networks with decoupling suppression to reduce noise and improve switching robustness. Power and signal planes carefully separated.",
       results:
-        "PCB fabricated and under bring-up testing. PWM switching verified on bench.",
+        "The team verified PWM generation, the H-bridge and relay actuation on the bench. A wiring fault damaged the encoder before the team could verify closed-loop positioning across the keyboard.",
     },
     links: [
       { label: "GitHub", url: "https://github.com/Fixables" },
@@ -526,7 +508,7 @@ export const projects: ProjectData[] = [
     // Each card overviews its design report; bodies wrap on "\n\n" into paragraphs.
     subsystems: [
       {
-        label: "Circuits",
+        label: "Electrical",
         icon: "CircuitBoard",
         summary:
           "Discrete H-bridge driver, relay actuator boards, and the motherboard",
@@ -566,10 +548,9 @@ export const projects: ProjectData[] = [
         imageCaption: "Motherboard, top side",
         reportUrl:
           "/assets/projects/robomaestro/reports/circuits_design_report.pdf",
-        defaultOpen: true,
       },
       {
-        label: "Hardware",
+        label: "Mechanical",
         icon: "Wrench",
         summary:
           "Belt-driven slider, dovetail piano clamp, and solenoid key actuators",
@@ -606,7 +587,7 @@ export const projects: ProjectData[] = [
           "/assets/projects/robomaestro/reports/hardware_design_report.pdf",
       },
       {
-        label: "Software",
+        label: "Firmware",
         icon: "Cpu",
         summary:
           "Two-layer firmware: key scheduler over a closed-loop PID controller",
@@ -650,11 +631,14 @@ export const projects: ProjectData[] = [
     ],
   },
 
-  // ── 3. BrewBox ────────────────────────────────────────────────────
+  ...powerElectronics,
+
+  // BrewBox
   {
     slug: "brew-box",
     title: "BrewBox",
-    tagline: "IoT fermentation monitor with a galvanically isolated sensor hub",
+    tagline:
+      "BrewBox tracks fermentation with plug-in sensors. A wireless dashboard shows how conditions change throughout a batch.",
     category: "pcb",
     categories: ["pcb", "embedded"],
     tags: [
@@ -667,10 +651,10 @@ export const projects: ProjectData[] = [
       "PCB",
       "Fermentation",
     ],
-    date: "Sept 2025 - May 2026",
-    status: "Ongoing",
+    date: "Sept 2025 – Apr 2026",
+    status: "Prototype tested",
     role: "Instrumentation Team - designed the motherboard PCB (schematic, layout, isolation architecture) and developed sensor front-ends, calibration procedures, and data-processing routines",
-    featured: true,
+    featured: false,
     coverImage: "/assets/projects/BrewBox/TopPCB_out.png",
     images: [
       "/assets/projects/BrewBox/TopPCB_out.png",
@@ -714,7 +698,11 @@ export const projects: ProjectData[] = [
       "Fermentation is basically chemistry happening in a bucket - and if you want to make it repeatable, you need eyes on it. BrewBox is an IoT platform for small-scale brewing that tracks temperature, pH, dissolved oxygen, and CO₂ activity in real time and ships the data wirelessly to a monitoring dashboard. My side of it was the instrumentation: designing the 2-layer motherboard in Altium, building the sensor front-ends, and making the whole thing stable in a humid, variable-temperature environment. The board architecture is modular - an ESP32 carrier at the centre, edge-connector slots for plug-in sensor boards - so different sensor combinations can be assembled without touching the main board. The isolation piece was the most interesting: sensors sitting in conductive liquid can have significant ground offsets relative to the electronics, so I used the ADM3260 to galvanically isolate every I2C line, with integrated isolated power so no separate converter is needed.",
     sections: {
       overview:
-        "BrewBox is a BIoT design-team project - an IoT platform for small-scale fermentation that keeps real-time eyes on temperature, pH, dissolved oxygen, and CO₂ and streams it all to a dashboard. I run the instrumentation side: the 2-layer Altium motherboard, the sensor front-ends, and the calibration that keeps readings honest in a warm, humid, electrically messy brewing vessel. The interesting twist is isolation - sensors sitting in conductive liquid can carry ground offsets large enough to damage an MCU, so every I²C line is galvanically isolated through an ADM3260 with its own integrated isolated supply. The board is modular too: an ESP32 carrier with edge-connector slots, so sensor boards swap in and out without ever respinning the motherboard.",
+        "Probes in a brewing vessel can sit at different electrical potentials. The motherboard isolates the wet sensors from the controller while still passing readings to the dashboard. We tested the modular system across several batches.",
+      contributions: [
+        "I designed the two-layer motherboard, including its isolation barrier and plug-in sensor connections.",
+        "I developed sensor front ends, calibration procedures and routines for processing the readings.",
+      ],
       problem:
         "Fermentation environments are electrically hostile - sensors sitting in conductive wort or must can carry ground offsets large enough to latch up or damage an MCU if connected directly. On top of that, humidity, temperature swings, and long unattended runs mean the system has to be stable and repeatable across multiple batches, not just a one-shot demo. We needed a platform that could acquire clean data from four different sensor types and push it wirelessly to a dashboard, while being modular enough that the sensor payload could change between experiments.",
       goals: [
@@ -808,7 +796,6 @@ export const projects: ProjectData[] = [
           "Galvanic Isolation",
           "Integrated Isolated Power",
         ],
-        defaultOpen: true,
       },
       {
         label: "PCB",
@@ -848,19 +835,25 @@ export const projects: ProjectData[] = [
   {
     slug: "coin-picking-robot",
     title: "Coin Picking Robot",
-    tagline: "Three-MCU coin-hunting robot with a wireless joystick and FSM",
+    tagline:
+      "A mobile robot finds and collects coins with a metal detector and electromagnet. It can search on its own or follow a wireless joystick.",
     category: "robotics",
     categories: ["robotics", "firmware", "embedded"],
     tags: ["EFM8LB1", "MSP430", "LPC824", "PWM", "FSM", "JDY-40", "Embedded C"],
     date: "2025",
-    featured: true,
+    status: "Complete",
+    featured: false,
     coverImage: "/assets/coin-picking.JPG",
     images: ["/assets/coin-picking.JPG"],
     summary:
       "Three microcontrollers from three different families, two operating modes, and a JDY-40 radio linking a remote to the robot. An EFM8LB1 runs the joystick-and-LCD remote, while an MSP430G2553 and an LPC824 split the robot's duties between them. In autonomous mode, an FSM keeps the robot inside a wire-defined perimeter, sweeps for coins with a metal detector, scoops them up with an electromagnet, and dodges obstacles with an ultrasonic. In manual mode, you drive it like an RC car - complete with turn signals, a headlamp, and a laser alignment guide because once you have a robot, you might as well give it features. Surprisingly reliable across the test arena.",
     sections: {
       overview:
-        "The Coin Picking Robot was my ELEC 291 Project 2 - a six-person build of a robot that hunts down and collects Canadian coins, running in either a fully autonomous or a manually driven mode. In automatic mode it stays inside a wire-defined perimeter (an AC current loop it senses), sweeps the floor with a metal detector, and scoops coins up with an electromagnet pickup. In manual mode you take over with a wireless joystick-and-LCD remote that reports coin-pickup status and metal signal strength back over a JDY-40 radio link. The spec required microcontrollers from different families, so we split the system across an EFM8LB1 on the remote and an MSP430G2553 plus an LPC824 on the robot. On top of the core requirements we piled on bonus features - ultrasonic obstacle avoidance, a light-triggered headlamp, turn signals, and laser pickup guides - because once you've built a robot, you might as well give it toys.",
+        "Our six-person team demonstrated both modes in a wire-bounded arena. The robot senses the perimeter, avoids obstacles and switches from searching to picking up a coin when it detects metal. The handheld remote displays signal strength and pickup status.",
+      contributions: [
+        "I worked on motor speed and steering control, autonomous navigation and the pickup sequence.",
+        "I implemented wireless joystick commands and switching between manual and autonomous operation.",
+      ],
       designDecisions:
         "Three MCUs from different families satisfy the course requirement and split the work cleanly: an EFM8LB1 (8051 family) runs the remote controller, while an MSP430G2553 and an LPC824 share the robot, with the LPC824 handling ultrasonic obstacle navigation. A JDY-40 serial radio links the remote to the robot. An FSM drives the autonomous mode through perimeter sensing, metal detection, and coin pickup.",
       goals: [
@@ -918,7 +911,8 @@ export const projects: ProjectData[] = [
   {
     slug: "reflow-oven",
     title: "Reflow Oven Controller",
-    tagline: "8051 reflow oven controller with closed-loop temperature control",
+    tagline:
+      "A toaster oven follows a programmable heating profile to solder surface-mounted components. A live temperature plot tracks each stage.",
     category: "embedded",
     categories: ["embedded", "firmware"],
     tags: [
@@ -934,6 +928,7 @@ export const projects: ProjectData[] = [
       "UART",
     ],
     date: "2025",
+    status: "Complete",
     featured: false,
     coverImage: "/assets/reflow-oven.jpg",
     images: ["/assets/reflow-oven.jpg"],
@@ -941,7 +936,11 @@ export const projects: ProjectData[] = [
       "A reflow oven controller built in 8051 assembly for ELEC 291 Project 1, as part of a six-person team. The hardware chain: K-type thermocouple outputs microvolts, an op-amp circuit amplifies and filters the signal with cold-junction compensation, and the EFM8LB1 ADC reads the result. A finite state machine (FSM) written in assembly drives a solid-state relay (SSR) via PWM to control a 1500W toaster oven through the preheat, soak, reflow, and cooling stages. Reflow profile parameters (soak temperature, soak time, reflow temperature, reflow time) are all user-adjustable via LCD and pushbuttons. Temperature data streams over UART to a Python strip-chart running on a laptop. Safety: if the oven fails to reach 50°C within 60 seconds of starting, the controller aborts and throws an error. Bonus features include a safety LED that turns green when it is safe to open the oven, and a jingle that plays on cycle completion. Used it to actually reflow SMD test boards.",
     sections: {
       overview:
-        "The Reflow Oven Controller was my ELEC 291 Project 1 - a six-person team turning a 1500W toaster oven into a controllable SMD reflow station. Reflow soldering means dragging a board through a precise temperature curve (preheat, soak, reflow, cool), so the whole project lives or dies on clean temperature sensing and tight control. We read a K-type thermocouple through an op-amp front-end with cold-junction compensation, then run a finite state machine in 8051 assembly that drives the oven's heating element through a solid-state relay via PWM. Profile parameters are set on an LCD, live temperature streams over UART to a Python strip-chart, and a safety abort kills the cycle if the oven can't reach 50°C within 60 seconds. We actually used it to reflow our own SMD boards.",
+        "A thermocouple measures the oven temperature as the controller steps through preheat, soak, reflow and cooling. Our team used the oven to solder test boards. The temperature readings stayed within ±3 °C of the reference over three cycles.",
+      contributions: [
+        "I built the analog circuit that amplifies the thermocouple signal for the microcontroller.",
+        "I compared the temperature readings with a multimeter reference and developed the Python plotting interface.",
+      ],
       problem:
         "SMD reflow requires following a precise thermal profile: ramp to soak, hold, ramp to peak, then controlled cooling. The hard parts are the analog front-end (thermocouples put out microvolts, so noise and offset directly cause temperature error) and the control logic (the FSM must track the oven through four distinct phases, handle early abort, and give the user real-time feedback). The whole thing had to be written in 8051 assembly, with a Python backend for data logging.",
       goals: [
@@ -1027,7 +1026,8 @@ export const projects: ProjectData[] = [
   {
     slug: "oscilloscope-multimeter",
     title: "555 Timer Capacitance Meter",
-    tagline: "555-based capacitance meter spanning 1 nF to 1 uF",
+    tagline:
+      "A 555 timer turns an unknown capacitance into a pulse frequency. A microcontroller measures the pulses and displays the capacitance.",
     category: "embedded",
     categories: ["embedded", "firmware"],
     tags: [
@@ -1040,14 +1040,19 @@ export const projects: ProjectData[] = [
       "ELEC291",
     ],
     date: "2025",
+    status: "Complete",
     featured: false,
-    coverImage: "/assets/oscilloscope-multimeter.png",
-    images: ["/assets/oscilloscope-multimeter.png"],
+    coverImage: "",
+    images: [],
     summary:
       "A capacitance meter built from a 555 timer and a non-8051 microcontroller for ELEC 291 Lab 6. The 555 is wired as an astable oscillator: the oscillation frequency is inversely proportional to the capacitance in the RC network (f = 1 / (1.386 * R * C)). Dropping in an unknown capacitor shifts the frequency, and the MCU measures that frequency and back-calculates the capacitance. Working range is 1 nF to 1 uF, with the result shown on a 16x2 LCD. The whole program is written in C targeting one of the non-8051 processors from the Project 2 kit (ATMega328P, MSP430G2553, PIC32MX130, LPC824, or STM32L051). Calibration was done against known capacitor values.",
     sections: {
       overview:
-        "This was an ELEC 291 lab exercise: build a capacitance meter around an actual 555 timer IC and a non-8051 microcontroller. The 555 runs as an astable oscillator whose frequency depends on the capacitor in its RC network (f = 1 / (1.386 · R · C)), so dropping in an unknown cap shifts the frequency - the MCU measures that shift and back-calculates the capacitance. It reads anything from 1 nF to 1 µF and shows the result on a 16×2 LCD. The fun part was picking R so the frequency stays measurable across that whole span, and using hardware timer input capture instead of a polling loop to keep the reading accurate.",
+        "A larger capacitor takes longer to charge and discharge, so the timer pulses slow down. With fixed resistors, the period gives a direct way to estimate capacitance. The meter covered 1 nF to 1 µF in bench tests.",
+      contributions: [
+        "I built the oscillator and selected the resistors to keep the frequency within the timer’s range.",
+        "I programmed the frequency capture and LCD readout, then calibrated the meter against known capacitors.",
+      ],
       problem:
         "Lab 6 required a capacitance meter using an actual 555 IC, a non-8051 MCU (C only, no assembly), and a 16x2 LCD. The measurement range was 1 nF to 1 uF. The 555 astable mode encodes capacitance as a frequency shift -- the challenge is choosing the right R values for the full range and doing accurate frequency measurement on the MCU.",
       goals: [
@@ -1065,6 +1070,8 @@ export const projects: ProjectData[] = [
         "Working capacitance meter reading 1 nF to 1 uF on the LCD. Readings verified against bench instruments. Demonstrated to lab TA.",
     },
     specs: [
+      { label: "Frequency formula", value: "f = 1 / (1.386 × R × C)" },
+      { label: "Measurement range", value: "1 nF to 1 µF" },
       {
         label: "MCU",
         value: "Non-8051 (ATMega328P / MSP430 / PIC32 / LPC824 / STM32L051)",
@@ -1074,8 +1081,6 @@ export const projects: ProjectData[] = [
         label: "Measurement IC",
         value: "NE555 single timer, astable configuration",
       },
-      { label: "Measurement range", value: "1 nF to 1 uF" },
-      { label: "Frequency formula", value: "f = 1 / (1.386 * R * C)" },
       { label: "Display", value: "16x2 LCD" },
       { label: "Frequency measurement", value: "Hardware timer input capture" },
     ],
@@ -1109,7 +1114,7 @@ export const projects: ProjectData[] = [
     slug: "elec301-cascode",
     title: "Cascode Amplifier & Butterworth Filter Design",
     tagline:
-      "Dual-2N3904 cascode amp hitting 157 V/V with a Butterworth filter",
+      "A two-transistor amplifier targets high gain while meeting tight input and output resistance requirements. A companion design explores a Butterworth low-pass filter.",
     category: "software",
     tags: [
       "LTSpice",
@@ -1122,6 +1127,7 @@ export const projects: ProjectData[] = [
       "ELEC301",
     ],
     date: "2025",
+    status: "Complete",
     featured: false,
     coverImage: "/assets/projects/elec301-cascode/thumbnail.png",
     images: [
@@ -1133,7 +1139,11 @@ export const projects: ProjectData[] = [
       "ELEC 301 Mini Project 2 -- three problems in one report. Problem 1: design a dual 2N3904 cascode amplifier from scratch meeting tight midband specs (VCC = 20 V, Rout = 2.5 kOhm +/- 250 Ohm, Rin >= 3.5 kOhm, |AM| >= 50 V/V, omega_L <= 1200 rad/s). I biased both transistors by dividing VCC into quarters (VE1 = 5 V, VC1 = VE2 = 10 V, VC2 = 15 V), derived the bias resistors from the current budget (RC = RE = 2.5 kOhm, IC = 2 mA, gm = 80 mS, r_pi = 3.75 kOhm), then sized the coupling and bypass capacitors from the cutoff spec. The calculated midband gain came out to 157.3 V/V (43.9 dB). LTSpice verified the DC operating point and Bode plot: fL3dB at ~90 Hz and fH3dB at ~6.6 MHz. Problem 2: a second BJT amplifier variant analysis. Problem 3: a 3rd-order Butterworth low-pass filter with 3 dB cutoff at 10 kHz designed from coefficient tables, plus root locus analysis of a feedback oscillator.",
     sections: {
       overview:
-        "ELEC 301 Mini Project 2 - a three-part analog design report. The headline problem was designing a dual-2N3904 cascode amplifier from scratch to meet a tight spec sheet (Rout = 2.5 kOhm, Rin >= 3.5 kOhm, |AM| >= 50 V/V), which I biased by splitting the 20 V supply into clean quarters and sizing every resistor and capacitor from the current budget - it landed at 157 V/V of midband gain. The other two problems cover a second BJT amplifier variant and a 3rd-order Butterworth low-pass filter, plus a root-locus analysis of a feedback oscillator. Everything was hand-calculated first, then verified in LTSpice.",
+        "The cascode uses two stacked transistors so the output load has less influence on the input stage. Hand calculations and LTspice checks put the midband gain near 157 V/V, above the 50 V/V design target.",
+      contributions: [
+        "I set the bias points, sized the resistors and capacitors and checked the design in LTspice.",
+        "I designed the third-order filter and used a root locus to study oscillator stability.",
+      ],
       problem:
         "Three-part design project. First: design a dual 2N3904 cascode amplifier meeting Rout = 2.5 kOhm +/- 250 Ohm, Rin >= 3.5 kOhm, |AM| >= 50 V/V, omega_L <= 1200 rad/s. Second: BJT amplifier analysis with biasing and impedance verification. Third: 3rd-order Butterworth LPF with 3 dB cutoff at 10 kHz, and root locus analysis of a feedback oscillator to identify marginal stability.",
       goals: [
@@ -1222,7 +1232,8 @@ export const projects: ProjectData[] = [
   {
     slug: "elec301-amplifiers",
     title: "BJT Amplifier Frequency Analysis",
-    tagline: "OC/SC and Miller analysis of multistage BJT amplifiers",
+    tagline:
+      "A frequency-response study traces how individual capacitors set a filter’s passband and how transistor configurations affect gain.",
     category: "software",
     tags: [
       "LTSpice",
@@ -1234,6 +1245,7 @@ export const projects: ProjectData[] = [
       "ELEC301",
     ],
     date: "2025",
+    status: "Complete",
     featured: false,
     coverImage: "/assets/projects/elec301-amplifiers/thumbnail.png",
     images: ["/assets/projects/elec301-amplifiers/thumbnail.png"],
@@ -1242,7 +1254,11 @@ export const projects: ProjectData[] = [
       "ELEC 301 Mini Project 1 -- frequency response analysis across four problems. Problem 1: a four-pole RC bandpass filter with component values R1=50 Ohm, R2=R3=R4=500 Ohm, C1=20 uF, C2=100 pF, C3=500 nF, C4=100 pF. I used the open-circuit / short-circuit (OC/SC) time constant method to find all four poles by hand without solving the full transfer function. C3 dominates the low-frequency cutoff (tau_C3 = 522.7 us, fc3 = 304.5 Hz), and the combined high-frequency cutoff from C2 and C4 comes out to 6.01 MHz. LTSpice AC sweep confirmed poles at 14.22 Hz, 312.6 Hz, 5.90 MHz, and 38.61 MHz -- close agreement with the OC/SC method. Problem 1B validated the method by sweeping C3 across five values and comparing calculated vs simulated cutoff frequencies. Problems 2-4 analyse a transconductance amplifier and CE/CB/CC BJT configurations using Miller's theorem to decouple the feedback capacitance and find high-frequency poles.",
     sections: {
       overview:
-        "ELEC 301 Mini Project 1 - a frequency-response analysis report spanning four problems. The centerpiece is a four-pole RC bandpass filter where I located all four poles by hand using the open-circuit / short-circuit time-constant method (no full transfer function required), then confirmed them in LTSpice. The remaining problems apply Miller's theorem to a transconductance stage and compare common-emitter, common-base, and common-collector BJT amplifiers for gain and impedance. It's the project that made pole-finding feel like something you do on paper instead of something to fear.",
+        "The challenge was to predict four poles without solving the full transfer function. The upper cutoff came out to 6.01 MHz by hand and 5.90 MHz in LTspice, a difference of about 1.9%.",
+      contributions: [
+        "I estimated the poles from open-circuit and short-circuit time constants and verified them with frequency sweeps.",
+        "I applied Miller’s theorem and compared the gain and impedance of three transistor amplifier configurations.",
+      ],
       problem:
         "Four-part frequency response analysis project. Problem 1: find all four poles of an RC bandpass filter analytically using OC/SC time constants, then verify in LTSpice. Problem 1B: validate by parametrically sweeping C3 and tracking the cutoff shift. Problems 2-4: analyse a transconductance amplifier and CE/CB/CC BJT amplifiers using Miller's theorem for high-frequency pole approximation and OC/SC for the full pole set.",
       goals: [
@@ -1328,11 +1344,13 @@ export const projects: ProjectData[] = [
   {
     slug: "alarm-clock-8051",
     title: "Alarm Clock in 8051",
-    tagline: "N76E003 assembly alarm clock driven by three concurrent ISRs",
+    tagline:
+      "An assembly-language alarm clock keeps time, updates an LCD and drives a speaker while the user sets the alarm.",
     category: "embedded",
     categories: ["embedded", "firmware"],
     tags: ["N76E003", "8051", "Assembly", "ISR", "Timer", "LCD", "GPIO"],
     date: "2025",
+    status: "Complete",
     featured: false,
     coverImage: "/assets/alarm-clock.jpg",
     images: [
@@ -1345,7 +1363,11 @@ export const projects: ProjectData[] = [
       "An alarm clock written in assembly for the N76E003 (8051-compatible) microcontroller, built for ELEC 291 Lab 2. The whole design is interrupt-driven: Timer 2 fires every 500 ms to increment the BCD time variables, Timer 0 generates a 2 kHz square wave at pin P1.7 for the speaker alarm. Three ISRs run concurrently while the main loop handles the LCD refresh and pushbutton debounce. The clock displays hours, minutes, and seconds in 12-hour AM/PM format on a 4-bit LCD. You can set the current time and the alarm time independently using the pushbuttons. When the alarm matches the current time, the speaker fires. No polling anywhere in the timekeeping path, which is what keeps it drift-free over multi-hour runs.",
     sections: {
       overview:
-        "An ELEC 291 lab build: a fully interrupt-driven alarm clock written in 8051 assembly for the N76E003. Three ISRs run at once - Timer 2 ticks the BCD clock every 500 ms, Timer 0 generates a 2 kHz square wave for the speaker, and a third toggles a pin for oscilloscope verification - while the main loop only ever touches the LCD and the buttons. It shows 12-hour HH:MM:SS, lets you set the current time and the alarm independently, and fires the speaker on a match. Keeping the whole timekeeping path in hardware interrupts is what keeps it drift-free over hours of running.",
+        "Hardware timers keep the clock ticking even while the main program is reading buttons or refreshing the display. The alarm triggered at the set time during bench tests.",
+      contributions: [
+        "I wrote the interrupt routines for timekeeping and the alarm tone.",
+        "I implemented the 12-hour display and checked the timing signals on an oscilloscope.",
+      ],
       problem:
         "The lab required building an alarm clock entirely in 8051 assembly, using hardware timer interrupts for timekeeping and a speaker for the alarm. The constraints: 12-hour AM/PM display, pushbutton-settable time and alarm, no drift from polling. Everything had to be structured so the main loop could handle the display and buttons without blocking the ISRs.",
       goals: [
@@ -1441,10 +1463,12 @@ export const projects: ProjectData[] = [
   {
     slug: "mini-powerbank",
     title: "Mini Power Bank",
-    tagline: "Hand-built pocket USB power bank with Li-ion and boost converter",
+    tagline:
+      "A pocket-sized power bank converts a rechargeable cell’s voltage into a USB supply for small devices.",
     category: "pcb",
     tags: ["Power Electronics", "Li-ion", "Boost Converter", "USB", "PCB"],
     date: "2024",
+    status: "Complete",
     featured: false,
     coverImage: "/assets/mini-powerbank.jpg",
     images: [
@@ -1456,7 +1480,11 @@ export const projects: ProjectData[] = [
       "Built this before I really knew what PCB layout meant. A Li-ion cell, a boost converter board, a USB-A output, and a micro-USB charge-through port - all packed into something that actually fits in a shirt pocket. Charges phones and small USB devices reliably. Looking back I'd redesign half of it, but at the time it taught me about battery safety, current limiting, and the difference between 'works on the bench' and 'survives being thrown in a backpack.'",
     sections: {
       overview:
-        "One of my earliest hardware builds, from before I really understood PCB layout: a pocket-sized USB power bank made from a Li-ion cell, a boost converter board, a USB-A output, and a micro-USB charge-through port. It reliably charges phones and small USB devices and actually fits in a shirt pocket. I'd redesign half of it today, but at the time it taught me the lessons that stuck - battery safety, current limiting, and the gap between 'works on the bench' and 'survives being thrown in a backpack.'",
+        "The challenge was fitting the cell, charging circuit and USB output into a case small enough for a shirt pocket. The finished unit powered phones and smaller USB devices.",
+      contributions: [
+        "I assembled the battery and converter modules, wired the ports and fitted them into the enclosure.",
+      ],
+      designDecisions: "The micro-USB port connects to the cell charging circuit. On the output side, a boost converter raises the cell voltage for the USB-A port as the battery discharges. Using separate modules let me check each stage before fitting them into the enclosure.",
       results:
         "Powers phones and small USB devices reliably. Fits in a shirt pocket.",
     },
@@ -1550,10 +1578,12 @@ export const projects: ProjectData[] = [
   {
     slug: "cashier-system",
     title: "Spreadsheet Cashier System",
-    tagline: "Google Sheets POS system for the family electronics shop",
+    tagline:
+      "A shared checkout spreadsheet calculates change and reconciles daily sales for a family electronics shop.",
     category: "software",
     tags: ["Google Sheets", "Apps Script", "POS", "Automation"],
     date: "2019",
+    status: "Complete",
     featured: false,
     coverImage: "/assets/cashier-system.png",
     images: ["/assets/cashier-system.png"],
@@ -1561,7 +1591,11 @@ export const projects: ProjectData[] = [
       "A Google Sheets-based point-of-sale system I built for my family's shop, Tjahya Elektronik. Records every transaction, calculates change, tracks daily totals, and flags discrepancies the moment they show up. Replaced the manual cashbook we'd been using forever - and dropped arithmetic errors to nearly zero. Built with Apps Script, deployed on a shared spreadsheet so anyone in the shop could use it from any device. Worked so well it stayed in production for years.",
     sections: {
       overview:
-        "A Google Sheets point-of-sale system I built for my family's electronics shop, Tjahya Elektronik. It logs every sale, calculates change, tracks daily totals, and flags discrepancies the moment they appear - all in Apps Script on a shared spreadsheet so anyone on the floor could use it from any device. It replaced the paper cashbook we'd relied on for years and dropped arithmetic errors to almost nothing. Not glamorous, but it stayed in production for years, which is its own kind of success.",
+        "Our shop used to record sales and add up the day’s takings by hand. A shared sheet gave everyone the same record and flagged discrepancies as they appeared. It stayed in daily use for years.",
+      contributions: [
+        "I built the sales log and wrote the Apps Script routines for change, daily totals and discrepancy checks.",
+      ],
+      designDecisions: "Each sale goes into one shared transaction log. The checkout calculation works on the current sale, while the daily total draws from the same records. This removes the separate step of copying the day’s figures into a second ledger.",
       results: "Replaced manual cashbook with near-zero arithmetic errors.",
     },
     links: [],

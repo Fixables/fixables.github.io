@@ -5,7 +5,7 @@ import { ExternalLink } from 'lucide-react'
 import type { ProjectData } from '@/types/project'
 import PCBTabViewer from './PCBTabViewer'
 import ProjectGallery from './ProjectGallery'
-import SubsystemsAccordion from './SubsystemsAccordion'
+import ProjectOverview from './ProjectOverview'
 
 type TabId = 'overview' | 'pcb' | 'gallery' | 'report'
 
@@ -15,8 +15,6 @@ interface Tab {
 }
 
 export default function ProjectDetailTabs({ project }: { project: ProjectData }) {
-  const { sections } = project
-
   const reportList = project.reports?.length
     ? project.reports
     : project.reportUrl
@@ -28,7 +26,7 @@ export default function ProjectDetailTabs({ project }: { project: ProjectData })
   const hasReport = reportList.length > 0
 
   const tabs: Tab[] = [
-    { id: 'overview', label: 'Overview' },
+    { id: 'overview', label: 'Project' },
     ...(hasPCB      ? [{ id: 'pcb'     as TabId, label: 'PCB Views'      }] : []),
     ...(hasGallery  ? [{ id: 'gallery' as TabId, label: 'Gallery'        }] : []),
     ...(hasReport   ? [{ id: 'report'  as TabId, label: reportList.length > 1 ? 'Design Reports' : 'Project Report' }] : []),
@@ -37,13 +35,16 @@ export default function ProjectDetailTabs({ project }: { project: ProjectData })
   const [active, setActive] = useState<TabId>('overview')
   const [activeReport, setActiveReport] = useState(0)
 
+  if (tabs.length === 1) return <ProjectOverview project={project} />
+
   return (
     <div>
       {/* Tab bar */}
-      <div className="flex gap-1 mb-8 bg-zinc-900 border border-zinc-800 rounded-lg p-1 overflow-x-auto">
+      <div className="flex flex-wrap gap-1 mb-4 bg-zinc-900 border border-zinc-800 rounded-lg p-1 overflow-x-auto">
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            aria-pressed={active === tab.id}
             onClick={() => setActive(tab.id)}
             className={`px-4 py-2 rounded text-sm font-medium whitespace-nowrap transition-all ${
               active === tab.id
@@ -56,46 +57,7 @@ export default function ProjectDetailTabs({ project }: { project: ProjectData })
         ))}
       </div>
 
-      {/* Overview */}
-      {active === 'overview' && (
-        <div className="space-y-8">
-          {sections.overview && (
-            <section>
-              <h3 className="text-lg font-semibold text-zinc-50 mb-3">Overview</h3>
-              <div className="space-y-4">
-                {sections.overview.split('\n\n').map((para, i) => (
-                  <p key={i} className="text-zinc-400 leading-relaxed">{para.trim()}</p>
-                ))}
-              </div>
-            </section>
-          )}
-          {sections.problem && (
-            <section>
-              <h3 className="text-lg font-semibold text-zinc-50 mb-3">Problem Statement</h3>
-              <p className="text-zinc-400 leading-relaxed">{sections.problem}</p>
-            </section>
-          )}
-          {sections.goals && sections.goals.length > 0 && (
-            <section>
-              <h3 className="text-lg font-semibold text-zinc-50 mb-3">Goals & Constraints</h3>
-              <ul className="space-y-2">
-                {sections.goals.map((goal, i) => (
-                  <li key={i} className="flex items-start gap-2 text-zinc-400">
-                    <span className="text-sky-400 mt-1 flex-shrink-0">›</span>
-                    {goal}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {project.subsystems && project.subsystems.length > 0 && (
-            <section>
-              <h3 className="text-lg font-semibold text-zinc-50 mb-4">How It's Built</h3>
-              <SubsystemsAccordion items={project.subsystems} />
-            </section>
-          )}
-        </div>
-      )}
+      {active === 'overview' && <ProjectOverview project={project} />}
 
       {/* PCB Views */}
       {active === 'pcb' && hasPCB && (

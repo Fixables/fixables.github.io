@@ -22,7 +22,7 @@ export const skillCategories: SkillCategory[] = [
     id: 'hardware',
     label: 'CAD & Simulation',
     color: '#f59e0b',
-    skills: ['Altium Designer', 'LTSpice', 'Simulink', 'Quartus', 'ModelSim', 'OnShape', 'Tinkercad'],
+    skills: ['Altium Designer', 'Cadence Virtuoso', 'PSIM', 'LTSpice', 'Simulink', 'Quartus', 'ModelSim', 'OnShape', 'Tinkercad'],
   },
   {
     id: 'instrumentation',

@@ -10,7 +10,7 @@ export default function FeaturedProjects() {
   const rest = featured.filter((p) => p !== lead)
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-zinc-800/60">
+    <section className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-zinc-800/60">
       <AnimatedReveal>
         <div className="flex items-end justify-between mb-10">
           <div>

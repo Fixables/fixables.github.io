@@ -16,7 +16,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 export default function SubsystemsAccordion({ items }: { items: Subsystem[] }) {
   const [open, setOpen] = useState<Record<number, boolean>>(() =>
-    Object.fromEntries(items.map((item, i) => [i, item.defaultOpen ?? i === 0]))
+    Object.fromEntries(items.map((item, i) => [i, item.defaultOpen ?? false]))
   )
 
   const toggle = (i: number) => setOpen(prev => ({ ...prev, [i]: !prev[i] }))
@@ -29,6 +29,7 @@ export default function SubsystemsAccordion({ items }: { items: Subsystem[] }) {
         return (
           <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
             <button
+              aria-expanded={isOpen}
               onClick={() => toggle(i)}
               className="w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-zinc-800/40 transition-colors"
             >
@@ -37,7 +38,7 @@ export default function SubsystemsAccordion({ items }: { items: Subsystem[] }) {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-zinc-100">{item.label}</p>
-                <p className="text-xs text-zinc-500 mt-0.5 truncate">{item.summary}</p>
+                <p className="text-xs text-zinc-400 mt-0.5">{item.summary}</p>
               </div>
               <ChevronDown
                 size={15}
