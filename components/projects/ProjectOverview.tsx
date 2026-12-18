@@ -112,7 +112,15 @@ export default function ProjectOverview({ project }: { project: ProjectData }) {
   return (
     <div className="space-y-3 text-zinc-300 leading-relaxed [overflow-wrap:anywhere]">
       <Panel title="Overview" open>
-        <p>{sections.overview}</p>
+        {sections.excerpt && (
+          <figure className="border-l-2 border-sky-400 pl-4">
+            <blockquote className="space-y-3 italic">
+              {sections.excerpt.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </blockquote>
+            <figcaption className="mt-3 text-sm text-sky-300">— {sections.excerpt.author}</figcaption>
+          </figure>
+        )}
+        {sections.overview?.split('\n\n').map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         {contributions && <Note title="My contribution" text={contributions} />}
         {study?.reportPages && (
           <p className="text-sm text-zinc-400">

@@ -11,7 +11,7 @@ export default function Timeline({ entries }: TimelineProps) {
       {/* Vertical line */}
       <div className="absolute left-4 sm:left-6 top-0 bottom-0 w-px bg-zinc-800" />
 
-      <div className="space-y-12">
+      <div className="space-y-7">
         {entries.map((entry) => (
           <TimelineEntry key={entry.id} entry={entry} />
         ))}

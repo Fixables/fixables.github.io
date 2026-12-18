@@ -27,6 +27,7 @@ export interface ProjectLink {
 
 export interface ProjectSections {
   overview?: string
+  excerpt?: { paragraphs: string[]; author: string }
   contributions?: string[]
   problem?: string
   goals?: string[]

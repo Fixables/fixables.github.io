@@ -34,7 +34,10 @@ export const hetra = project({
   status: 'Ongoing',
   featured: true,
   role: 'Haptic Rendering Exoskeleton Lead, UBC Open Robotics',
-  overview: 'How firmly can a robot hold an egg without cracking it? A camera shows where the gripper is, but judging force by sight is difficult. We’re in Phase 1, designing a single-finger prototype to test how resistance should build as the grip tightens.',
+  overview:
+    'Try picking up an egg through a camera feed. You can see the gripper touch the shell, but how much harder can you squeeze? That’s the part of teleoperation I’m working on with UBC Open Robotics. When the robot touches something, I want you to feel it in your fingers.' +
+    '\n\n' +
+    'We’re starting with one finger and one moving joint. In our design, a magnetic encoder tracks how far you close your finger and the robot’s gripper follows. The gripper sends its measured force back, and a direct-drive BLDC motor pushes against your finger through a linkage. The tricky part is getting that same mechanism to feel almost weightless right up until contact.',
   study: {
     heading: 'HETRA · Haptic Rendering Exoskeleton',
     figures: [{
@@ -110,7 +113,10 @@ export const anyload = project({
   status: 'Ongoing',
   featured: true,
   role: 'Electronics design, UBC capstone team',
-  overview: 'A scale needs a stable signal to weigh accurately, but keeping its sensor powered all day drains the battery. We’re designing a node that switches the sensor on just long enough to settle and take a reading. The target is 30 days between charges.',
+  overview:
+    'A scale can spend all day weighing exactly the same thing and still run down its battery. The load cell draws current for as long as its bridge has power, even if the microcontroller is asleep. That little detail matters when you’re aiming for 30 days between charges across at least eight wireless scales.' +
+    '\n\n' +
+    'For our UBC capstone, I’m working out how briefly we can power the bridge and still get a stable reading. Each STM32 node has to wait for the signal to settle, read it through a 24-bit converter and switch the bridge off again. Even the radio needs a little extra time awake. After sending the weight over LoRa, it has to listen in case someone at the receiver just pressed tare.',
   study: {
     heading: 'Anyload · Long-range wireless weighing',
     figures: [{
@@ -166,7 +172,10 @@ export const powerElectronics = [
     tagline: 'A bridge rectifier turns AC into DC. Adding a capacitor smooths the output but makes the supply deliver current in short bursts.',
     tags: ['Diode bridge', 'FFT', 'PSIM', 'Oscilloscope'],
     role: 'Circuit setup and oscilloscope measurements',
-    overview: 'What does a smoother DC output cost on the AC side? With a resistor alone, current followed the supply voltage. Adding an output capacitor raised measured input current distortion from 3.78% to 166.5%.',
+    overview:
+      'The usual trick for smoothing the output of a diode bridge is to put a capacitor across the load. For this ELEC 451 lab, I had a current probe on the AC side of the bridge. That’s where things got interesting. With just a resistor, the current followed the 60 Hz supply voltage. Once we added the capacitor, most of that sine wave disappeared.' +
+      '\n\n' +
+      'What was left was a series of sharp pulses. The capacitor kept the load going between peaks, and the bridge had only a brief window to put that charge back. Our scope measurements put total harmonic distortion in the input current at 3.78% with the resistor alone and 166.5% with the capacitor. That smooth DC output cost us quite a bit on the AC side.',
     study: {
       figures: [
         {
@@ -206,7 +215,10 @@ export const powerElectronics = [
     tagline: 'Two switching converters target 12 V from opposite directions. The buck steps down from 24 V, while the simulated boost steps up from 5 V.',
     tags: ['PWM', 'Magnetics', 'PSIM', 'Oscilloscope'],
     role: 'Converter simulation and buck hardware testing',
-    overview: 'Can the average current look right while the inductor behaves unexpectedly? The buck delivered 12.00 V, and its mean inductor current was close to the prediction. The ripple was nearly 27 times larger than expected.',
+    overview:
+      'We took two routes to 12 V in this lab. I simulated a boost converter starting at 5 V and a buck starting at 24 V. On the bench, our buck delivered 12.00 V into a 50 Ω load. If all I’d checked was the output voltage, I’d have missed the most interesting part of the lab.' +
+      '\n\n' +
+      'At 50 kHz, our hand-wound 2.73 mH inductor should have given us about 44 mA of peak-to-peak ripple. We measured 1.18 A, nearly 27 times as much, even though the average current was within 7 mA of our prediction. The sharp rise near each peak made us suspect the ferrite core was saturating. We’d need to measure the inductance under load to know for sure.',
     study: {
       figures: [{
         src: '/assets/projects/buck-boost-converters/buck.webp',
@@ -247,7 +259,10 @@ export const powerElectronics = [
     tagline: 'A half-bridge inverter synthesizes a 60 Hz AC waveform from DC. Two simulations show how switching frequency affects the ripple left after filtering.',
     tags: ['SPWM', 'LC filter', 'PSIM', 'MOSFETs'],
     role: 'Inverter simulation and bench characterization',
-    overview: 'Can the inverter produce a smoother waveform at the same effective voltage? Raising the carrier frequency from 50 to 90 kHz reduced simulated ripple from about 4.8 to 1.8 mV. Output voltage stayed near 4.17 V RMS.',
+    overview:
+      'Zoom out far enough and both of these inverter simulations give you a perfectly respectable 60 Hz sine wave. I was interested in the few millivolts of ripple riding on top. Each time the half-bridge switches, the inductor current ramps up or down, and a little of that switching shows up at the output even after the LC filter.' +
+      '\n\n' +
+      'In PSIM, we held the modulation index at 50% and subtracted the 60 Hz component so we could measure what was left. Raising the carrier from 50 to 90 kHz cut the peak-to-peak ripple from about 4.8 mV to 1.8 mV. A voltmeter reading alone would have missed the whole story. Both runs came out around 4.17 V RMS.',
     study: {
       figures: [
         {
@@ -287,7 +302,10 @@ export const powerElectronics = [
     tagline: 'A three-phase inverter produces AC from a DC supply. Comparing voltage spectra before and after the filter shows how much switching noise reaches the load.',
     tags: ['IGBT', 'SPWM', 'FFT', 'PSIM', 'LabVolt'],
     role: 'Three-phase modelling and experimental characterization',
-    overview: 'How well does the LC filter reject the 20 kHz switching component? It reduced that component by 57.7 dB on the bench, close to the predicted 57.0 dB. The model was much less accurate for the output voltage.',
+    overview:
+      'This is the lab where we came within 0.7 dB of one prediction and missed another by more than a factor of two. Our three-phase inverter used a 25 V DC bus and three sine references spaced 120° apart. We wanted the LC filter to pass the 60 Hz waveform and knock down the 20 kHz switching signal.' +
+      '\n\n' +
+      'I used the oscilloscope’s FFT to compare the 20 kHz peak on either side of the filter. We measured 57.7 dB of attenuation against 57.0 dB on paper. Then there was the phase voltage. We’d calculated 7.95 V RMS and measured just 3.53 V RMS. That second reading put a pretty clear limit on what we could claim from the first one.',
     study: {
       figures: [
         {
